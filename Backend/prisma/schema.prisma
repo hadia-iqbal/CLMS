@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  name          String
+  passwordHash  String
+  isActive      Boolean  @default(true)
+  isDeleted     Boolean  @default(false)
+  roleId        Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  role               Role                @relation(fields: [roleId], references: [id])
+  auditLogs          AuditLog[]
+  ownedContracts     Contract[]          @relation("UserOwnsContracts")
+  LisenseAllocations LicenseAllocation[]
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  type        String   @default("custom")
+  isDeleted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users           User[]
+  rolepermissions RolePermission[]
+}
+
+model Permission {
+  id          Int     @id @default(autoincrement())
+  key         String  @unique
+  description String?
+
+  rolepermissions RolePermission[]
+}
+
+model RolePermission {
+  @@id([roleId, permissionId])
+  @@map("Role_Permission")
+
+  roleId       Int
+  permissionId Int
+
+  role       Role       @relation(fields: [roleId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
+}
+
+model Vendor {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  contact   String?
+  email     String?
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  licenses  License[]
+  contracts Contract[]
+
+  @@index([email])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  action     String
+  entityType String
+  entityId   Int
+  details    String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+}
+
+model License {
+  id           Int       @id @default(autoincrement())
+  softwareName String
+  vendorId     Int
+  version      String?
+  licenseType  String
+  department   String?
+  quantity     Int
+  startDate    DateTime
+  expiryDate   DateTime?
+  cost         Decimal   @db.Decimal(10, 2)
+  currency     String
+  status       String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+
+  vendor             Vendor              @relation(fields: [vendorId], references: [id])
+  licenseallocations LicenseAllocation[]
+}
+
+model LicenseAllocation {
+  id         Int       @id @default(autoincrement())
+  licenseId  Int
+  userId     Int
+  assignedAt DateTime  @default(now())
+  revokedAt  DateTime?
+  notes      String?   @db.Text
+
+  license License @relation(fields: [licenseId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+}
+
+model Contract {
+  id            Int      @id @default(autoincrement())
+  contractName  String
+  vendorId      Int
+  contractType  String
+  ownerId       Int
+  department    String
+  startDate     DateTime
+  endDate       DateTime
+  cost          Decimal  @db.Decimal(10, 2)
+  currency      String
+  status        String
+  renewalPeriod String?
+  description   String?  @db.Text
+  isDeleted     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  vendor    Vendor             @relation(fields: [vendorId], references: [id])
+  owner     User               @relation("UserOwnsContracts", fields: [ownerId], references: [id])
+  documents ContractDocument[]
+  renewals  ContractRenewal[]
+
+  @@index([endDate])
+  @@index([status])
+}
+
+model ContractDocument {
+  id         Int      @id @default(autoincrement())
+  contractId Int
+  fileName   String
+  fileUrl    String
+  mimeType   String
+  uploadedAt DateTime @default(now())
+
+  contract Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+}
+
+model ContractRenewal {
+  id          Int      @id @default(autoincrement())
+  contractId  Int
+  previousEnd DateTime
+  newEnd      DateTime
+  renewalCost Decimal  @db.Decimal(10, 2)
+  notes       String?
+  renewedAt   DateTime @default(now())
+
+  contract Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+}

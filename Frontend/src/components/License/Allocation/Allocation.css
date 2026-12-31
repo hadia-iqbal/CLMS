@@ -1,0 +1,399 @@
+/* .allocation_overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+
+    background: rgba(0, 0, 0, 0.4);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.allocation_popup {
+    width: 400px;
+    max-width: 100%;
+    max-height: 90vh;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    background: white;
+    border-radius: 10px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.allocation_popup p {
+    color: #585f69;
+}
+
+.allocation_popup label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.allocation_popup select,
+.allocation_popup textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    box-sizing: border-box;
+}
+
+.allocation_popup textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+    */
+
+
+
+
+.allocation_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.allocation_popup {
+  width: 400px;
+  max-width: 92vw;
+  box-sizing: border-box;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.allocation_popup p {
+  color: #6c757d;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.allocation_popup label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  color: #172033;
+  width: 100%;
+  text-align: left;
+}
+
+.allocation_popup select,
+.allocation_popup textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8f9fa;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.allocation_popup select:focus,
+.allocation_popup textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.allocation_popup textarea {
+  height: 80px;
+  resize: none;
+}
+
+.allocation_error {
+  color: #b02a37;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/*
+
+.allocation_buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.allocation_buttons button {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.allocate_btn,
+.revoke_btn {
+    background-color: #0d6efd;
+    border: none;
+    outline: none;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 7px 12px;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: white;
+    cursor: pointer;
+}
+
+.allocate_btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+
+.allocated_users {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.allocated_users h4 {
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+.allocated_user strong,
+.allocated_user p {
+    color: #374151;
+}
+
+.allocated_user p {
+    margin: 3px 0 0;
+    font-size: 13px;
+}
+
+.allocated_user {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 0;
+
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.allocated_user.revoked {
+    opacity: 0.55;
+}
+
+.revoked_badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    background: #f1f2f4;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+*/
+
+@media (max-width: 500px) {
+    .allocation_overlay {
+        padding: 10px;
+    }
+
+    .allocation_popup {
+        width: 100%;
+        max-height: 95vh;
+        padding: 18px;
+    }
+
+    .allocation_buttons {
+        flex-direction: column;
+    }
+
+    .allocation_buttons button {
+        width: 100%;
+    }
+
+    .allocated_user {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .revoke_btn,
+    .revoked_badge {
+        align-self: stretch;
+        text-align: center;
+    }
+} 
+
+
+
+
+
+
+
+.allocation_buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.allocation_buttons button {
+  padding: 0 18px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  
+  /* box-sizing: border-box; */
+  /* flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0 18px;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  background: #ffffff;
+  color: #172033; */
+  border: 2px solid red;
+   background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #172033;
+}
+
+.allocation_buttons button:hover {
+  background: #f8f9fa;
+}
+
+.allocation_buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.allocation_buttons .allocate_btn {
+  background-color: #2563eb;
+  /* border-color: #2563eb; */
+  color: #ffffff;
+}
+
+.allocation_buttons .allocate_btn:hover {
+  background-color: #1d4fd1;
+  border-color: #1d4fd1;
+}
+  
+
+  
+.allocated_users {
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.allocated_users h4 {
+  color: #172033;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 10px;
+  text-align: left;
+}
+
+.allocated_user strong {
+  color: #172033;
+  font-size: 13px;
+}
+
+.allocated_user p {
+  color: #6c757d;
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+
+.allocated_user {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.allocated_user:last-child {
+  border-bottom: none;
+}
+
+.allocated_user.revoked {
+  opacity: 0.55;
+}
+
+.revoked_badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #495057;
+  background: #e9ecef;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.allocated_user .revoke_btn {
+  background-color: #ffffff;
+  border: 1px solid #f5c2c7;
+  outline: none;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b02a37;
+  cursor: pointer;
+}
+
+.allocated_user .revoke_btn:hover {
+  background-color: #f5c2c7;
+}
+  

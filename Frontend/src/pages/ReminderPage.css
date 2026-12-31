@@ -1,0 +1,66 @@
+.reminders_page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.reminder_filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.reminder_filter_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reminder_filter_btn:hover {
+  background: #f8f9fa;
+}
+
+.reminder_filter_btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+
+.reminder_filter_btn.active .reminder_filter_count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.reminder_box_full {
+  width: 100%;
+}
+
+.reminder_empty {
+  color: #6c757d;
+  font-size: 13px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .reminders_page {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .reminders_page {
+        padding: 12px;
+    }
+}

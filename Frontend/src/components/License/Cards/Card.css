@@ -1,0 +1,125 @@
+/* .card_container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+.card_container .box {
+    border: 1px solid #ddd;
+    padding: 16px;
+    min-width: 0;
+    text-align: center;
+    border-radius: 12px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.box h5 {
+    margin: 0 0 8px;
+    color: rgb(108, 117, 125);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.box h2 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 22px;
+}
+
+
+@media (max-width: 900px) {
+    .card_container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+    .card_container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card_container .box {
+        padding: 14px;
+    }
+
+    .box h5 {
+        font-size: 14px;
+    }
+
+    .box h2 {
+        font-size: 21px;
+    }
+} */
+
+
+
+.license_container .card_container {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.license_container .card_container .box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 16px;
+  width: 100%;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.license_container .box_icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.license_container .box_icon-primary {
+  background: #e7edff;
+  color: #2563eb;
+}
+
+.license_container .box_icon-info {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.license_container .box_icon-success {
+  background: #d1e7dd;
+  color: #0a3622;
+}
+
+.license_container .box_icon-warning {
+  background: #fff3cd;
+  color: #7a5b00;
+}
+
+.license_container .box h5 {
+  color: #6c757d;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 4px;
+}
+
+.license_container .box h2 {
+  color: #172033;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0;
+}

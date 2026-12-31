@@ -1,0 +1,306 @@
+/* .form_overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+    z-index: 9999;
+}
+
+.form_container {
+    width: 700px;
+    max-width: 100%;
+    max-height: 90vh;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.form_container form {
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 25px;
+    box-sizing: border-box;
+}
+
+.form_container h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 22px;
+}
+
+.form_field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form_field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form_field input,
+.form_field select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form_field input:focus,
+.form_field select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.form_buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.form_buttons button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.save_btn {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: white;
+}
+
+.cancel_btn {
+    background: white;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+
+
+@media (max-width: 700px) {
+    .form_container form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .form_container h2 {
+        grid-column: 1;
+    }
+
+    .form_buttons {
+        grid-column: 1;
+    }
+}
+
+
+@media (max-width: 450px) {
+    .form_overlay {
+        padding: 10px;
+    }
+
+    .form_container {
+        max-height: 95vh;
+        border-radius: 8px;
+    }
+
+    .form_container form {
+        padding: 16px;
+        gap: 13px;
+    }
+
+    .form_container h2 {
+        font-size: 19px;
+    }
+
+    .form_buttons {
+        flex-direction: column;
+    }
+
+    .form_buttons button {
+        width: 100%;
+    }
+} */
+
+
+
+.license_container .form_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.license_container .form_container {
+  width: 700px;
+  max-width: 90%;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+.license_container .form_container h2 {
+  padding: 25px 25px 0;
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #172033;
+  grid-column: 1 / -1;
+}
+
+.license_container .close_btn {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6c757d;
+}
+
+.license_container .close_btn:hover {
+  color: #172033;
+}
+
+.license_container .form_container form {
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 25px;
+}
+
+.license_container .form_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.license_container .form_field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #172033;
+}
+
+
+
+.license_container .form_field input,
+.license_container .form_field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8f9fa;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.license_container .form_field input:focus,
+.license_container .form_field select:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* .license_container .status_active {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 2px solid green;
+}
+.license_container .status_expiring {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+.license_container .status_expired {
+  background-color: #fee2e2;
+  color: #991b1b;
+} */
+
+.license_container .form_buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.license_container .form_buttons button {
+  padding: 0 18px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.license_container .cancel_btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #172033;
+}
+
+.license_container .cancel_btn:hover {
+  background: #f8f9fa;
+}
+
+.license_container .save_btn {
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  color: #ffffff;
+}
+
+.license_container .save_btn:hover {
+  background: #1d4fd1;
+  border-color: #1d4fd1;
+}
+
+.license_container .form_error {
+  grid-column: 1 / -1;
+  color: #b02a37;
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .license_container .form_container {
+    max-height: 95vh;
+  }
+
+  .license_container .form_container form {
+    grid-template-columns: 1fr;
+  }
+
+  .license_container .form_buttons {
+    grid-column: 1;
+  }
+}

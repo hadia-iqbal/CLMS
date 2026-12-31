@@ -1,0 +1,153 @@
+.reminder_grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.reminder_box {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.reminder_box_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 16px 18px;
+    background: white;
+}
+
+.reminder_box_header strong {
+    min-width: 0;
+    font-size: 18px;
+    color: #172033;
+}
+
+.count_badge {
+    flex-shrink: 0;
+
+    background-color: #2563eb;
+    color: white;
+
+    border-radius: 6px;
+    padding: 3px 9px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.reminder_box_body {
+    padding: 0 18px;
+}
+
+.reminder_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+.reminder_item:last-child {
+    border-bottom: none;
+}
+
+.reminder_item > div:first-child {
+    min-width: 0;
+}
+
+.reminder_item strong {
+    font-size: 16px;
+    color: #172033;
+
+    overflow-wrap: anywhere;
+}
+
+.reminder_info {
+    margin-top: 4px;
+    font-size: 14px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.reminder_date {
+    flex-shrink: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.reminder_date strong {
+    font-size: 14px;
+}
+
+/* .critical .reminder_date strong,
+.high .reminder_date strong,
+.medium .reminder_date strong,
+.low .reminder_date strong {
+    color: #2563eb;
+} */
+
+.no_reminders {
+    text-align: center;
+    padding: 30px 10px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+@media (max-width: 900px) {
+    .reminder_grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .reminder_grid {
+        gap: 14px;
+    }
+
+    .reminder_box_header {
+        padding: 14px;
+    }
+
+    .reminder_box_header strong {
+        font-size: 16px;
+    }
+
+    .reminder_box_body {
+        padding: 0 14px;
+    }
+
+    .reminder_item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 0;
+    }
+
+    .reminder_date {
+        width: 100%;
+        text-align: left;
+    }
+
+    .reminder_item strong {
+        font-size: 15px;
+    }
+
+    .reminder_info {
+        font-size: 13px;
+    }
+}

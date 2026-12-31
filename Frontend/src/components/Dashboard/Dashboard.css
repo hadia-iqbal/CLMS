@@ -1,0 +1,257 @@
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .dashboard-loading {
+    padding: 40px;
+    text-align: center;
+    color: #6c757d;
+  }
+  
+  .kpi-row {
+    display: grid;
+    gap: 14px;
+  }
+  
+  .kpi-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .kpi-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  
+  .kpi-icon-primary { background: #cfe2ff; color: #0d6efd; }
+  .kpi-icon-success { background: #d1e7dd; color: #198754; }
+  .kpi-icon-warning { background: #fff3cd; color: #997404; }
+  .kpi-icon-danger { background: #f8d7da; color: #dc3545; }
+  .kpi-icon-info { background: #cff4fc; color: #087990; }
+  
+  .kpi-label {
+    margin: 0;
+    font-size: 12px;
+    color: #6c757d;
+    white-space: nowrap;
+  }
+  
+  .kpi-value {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0b1f3a;
+  }
+  
+  .chart-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+  }
+  
+  .chart-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .chart-card-header {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b1f3a;
+  }
+  
+  .chart-card-body {
+    padding: 16px 18px;
+    flex: 1;
+    height: 340px;
+    min-height: 340px;
+  }
+  
+  .renewals-empty {
+    font-size: 13px;
+    color: #6c757d;
+    text-align: center;
+    padding: 20px 0;
+  }
+  
+  .renewal-row {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f7;
+  }
+  
+  .renewal-row:last-child {
+    border-bottom: none;
+  }
+  
+  .date-box {
+    text-align: center;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    overflow: hidden;
+    height: fit-content;
+  }
+  
+  .date-box small {
+    display: block;
+    background: #0d6efd;
+    color: #fff;
+    font-size: 10px;
+    text-transform: uppercase;
+    padding: 2px 0;
+  }
+  
+  .date-box strong {
+    display: block;
+    font-size: 16px;
+    padding: 4px 0;
+    color: #0b1f3a;
+  }
+  
+  .renewal-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b1f3a;
+  }
+  
+  .renewal-vendor {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #6c757d;
+  }
+  
+  @media (max-width: 1024px) {
+    .chart-row {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 14px;
+    }
+  
+    .chart-card-body {
+      min-height: 240px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .dashboard-wrapper {
+      gap: 16px;
+    }
+  
+    .kpi-row {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 12px;
+    }
+  
+    .kpi-card {
+      padding: 14px;
+      gap: 10px;
+    }
+  
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      font-size: 16px;
+    }
+  
+    .kpi-value {
+      font-size: 19px;
+    }
+  
+    .chart-row {
+      grid-template-columns: 1fr;
+    }
+  
+    .chart-card-body {
+      min-height: 260px;
+      padding: 14px;
+    }
+  
+    .chart-card-header {
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+  
+    .renewal-row {
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .kpi-row {
+      grid-template-columns: 1fr !important;
+      gap: 10px;
+    }
+  
+    .kpi-card {
+      padding: 12px;
+    }
+  
+    .kpi-label {
+      white-space: normal;
+    }
+  
+    .chart-card-body {
+      min-height: 220px;
+      padding: 12px;
+    }
+  
+    .date-box strong {
+      font-size: 14px;
+    }
+  
+    .renewal-title {
+      font-size: 13px;
+    }
+  
+    .renewal-vendor {
+      font-size: 11px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .chart-card-body .recharts-wrapper {
+      transform: scale(0.8);
+      transform-origin: center;
+    }
+  
+    .recharts-default-legend {
+      font-size: 11px !important;
+    }
+  
+    .recharts-legend-item {
+      margin-right: 8px !important;
+    }
+  }
+  
+  @media (min-width: 481px) and (max-width: 768px) {
+    .chart-card-body .recharts-wrapper {
+      transform: scale(0.9);
+      transform-origin: center;
+    }
+  }

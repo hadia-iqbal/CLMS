@@ -1,0 +1,27 @@
+CLMS Full Edition - Commercial Source Code License
+
+Copyright (c) 2026 Hadia Sabbar. All rights reserved.
+
+This license applies to the person or company that purchased the CLMS Full Edition ("Licensee").
+
+You MAY:
+- Use the software in your own projects, your own organization, or for your own clients' deployments.
+- Modify the source code to fit your needs.
+- Deploy it on servers you control.
+
+You MAY NOT:
+- Resell, sublicense, share or redistribute the source code (original or modified) as a
+  code product, template, course material or marketplace listing.
+- Publish the source code publicly (for example in a public GitHub repository).
+- Claim the original software as your own work.
+
+One purchase = one Licensee. For a team, every developer who receives the source code needs
+their own purchase unless agreed otherwise in writing.
+
+SUPPORT: Email support is included for 30 days from the purchase date, covering setup and
+installation questions. Custom development is not included.
+
+REFUNDS: As stated on the product page.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHOR IS NOT LIABLE FOR
+ANY DAMAGES ARISING FROM ITS USE.

@@ -1,0 +1,16 @@
+.main {
+  margin-left: 255px; /* sidebar ki width ke barabar jagah chhodta hai */
+}
+
+.content {
+  padding: 28px;
+}
+
+@media (max-width: 991px) {
+  .main {
+    margin-left: 0;
+  }
+  .content {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,21 @@
+.license_container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+@media (max-width: 1024px) {
+    .license_container {
+        padding: 16px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .license_container {
+        padding: 12px;
+    }
+}

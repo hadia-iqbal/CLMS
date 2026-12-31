@@ -1,0 +1,401 @@
+@baseUrl = http://localhost:3000/api
+
+
+### Login
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@clms.test",
+  "password": "Password123!"
+}
+
+
+### Logout
+
+POST {{baseUrl}}/auth/logout
+
+
+### Get Contracts
+
+GET {{baseUrl}}/contracts?page=1&limit=20
+
+
+### Filter Contracts
+
+GET {{baseUrl}}/contracts?page=1&limit=20&status=Active&vendorId=1
+
+
+### Get Contract Details
+
+GET {{baseUrl}}/contracts/1
+
+
+### Create Contract
+
+POST {{baseUrl}}/contracts
+Content-Type: application/json
+
+{
+  "contractName": "Zoom Enterprise Contract",
+  "vendorId": 1,
+  "contractType": "Software",
+  "ownerId": 1,
+  "department": "IT",
+  "startDate": "2026-08-17T00:00:00Z",
+  "endDate": "2027-08-17T00:00:00Z",
+  "cost": 5000,
+  "currency": "USD",
+  "status": "Active",
+  "renewalPeriod": "1 year",
+  "description": "Enterprise software contract"
+}
+
+
+### Update Contract
+
+PUT {{baseUrl}}/contracts/16
+Content-Type: application/json
+
+{
+  "department": "Finance",
+  "description": "Updated enterprise software contract"
+}
+
+
+### Delete Contract
+
+PATCH  {{baseUrl}}/contracts/16/revoke
+
+
+### Renew Contract
+
+POST {{baseUrl}}/contracts/16/renewals
+Content-Type: application/json
+
+{
+  "previousEnd": "2027-08-17T00:00:00Z",
+  "newEnd": "2029-07-19T00:00:00Z",
+  "renewalCost": 5500,
+  "notes": "Renewed for another year"
+}
+
+
+### Add Contract Document Metadata
+
+POST {{baseUrl}}/contracts/1/documents
+Content-Type: application/json
+
+{
+  "fileName": "zoom-contract.pdf",
+  "fileUrl": "https://storage.example.com/zoom-contract.pdf",
+  "mimeType": "application/pdf"
+}
+
+
+### Get Licenses
+
+GET {{baseUrl}}/licenses?page=1&limit=20
+
+
+### Filter Licenses
+
+GET {{baseUrl}}/licenses?page=1&limit=20&status=Active&vendorId=1
+
+
+### Get License Details
+
+GET {{baseUrl}}/licenses/1
+
+
+### Create License
+
+POST {{baseUrl}}/licenses
+Content-Type: application/json
+
+{
+  "softwareName": "Microsoft 365",
+  "vendorId": 1,
+  "licenseType": "Subscription",
+  "quantity": 100,
+  "startDate": "2026-08-17T00:00:00Z",
+  "expiryDate": "2027-08-17T00:00:00Z",
+  "cost": 10000,
+  "currency": "USD",
+  "status": "Active",
+  "version": "2026"
+}
+
+
+### Update License
+
+PUT {{baseUrl}}/licenses/1
+Content-Type: application/json
+
+{
+  "status": "Active",
+  "quantity": 120
+}
+
+
+### Delete License
+
+DELETE {{baseUrl}}/licenses/2
+
+
+### Get License Allocations
+
+GET {{baseUrl}}/licenses/3/allocations?page=1&limit=20
+
+
+### Assign License Allocation
+
+POST {{baseUrl}}/licenses/3/allocations
+Content-Type: application/json
+
+{
+  "userId": 1
+}
+
+
+### Revoke License Allocation
+
+PATCH {{baseUrl}}/allocations/3/revoke
+
+
+### Get Vendors
+
+GET {{baseUrl}}/vendors?page=1&limit=20
+
+
+### Search Vendors
+
+GET {{baseUrl}}/vendors?page=1&limit=20&name=Microsoft
+
+
+### Get Vendor Details
+
+GET {{baseUrl}}/vendors/1
+
+
+### Create Vendor
+
+POST {{baseUrl}}/vendors
+Content-Type: application/json
+
+{
+  "name": "Meta",
+  "contact": "Meta Sales",
+  "email": "sales@meta.com",
+  "phone": "+123456759"
+}
+
+
+### Update Vendor
+
+PUT {{baseUrl}}/vendors/3
+Content-Type: application/json
+
+{
+  "contact": "Updated Contact"
+}
+
+
+### Delete Vendor
+
+DELETE {{baseUrl}}/vendors/3
+
+
+### Get Reminders
+
+GET {{baseUrl}}/reminders?page=1&limit=20
+
+
+### Get Expired Reminders
+
+GET {{baseUrl}}/reminders?page=1&limit=20&category=expired
+
+
+### Get 0-30 Day Reminders
+
+GET {{baseUrl}}/reminders?page=1&limit=20&category=0-30
+
+
+### Get 31-60 Day Reminders
+
+GET {{baseUrl}}/reminders?page=1&limit=20&category=31-60
+
+
+### Get 61-90 Day Reminders
+
+GET {{baseUrl}}/reminders?page=1&limit=20&category=61-90
+
+
+### Get Contract Report
+
+GET {{baseUrl}}/reports/contracts
+
+
+### Get License Report
+
+GET {{baseUrl}}/reports/licenses
+
+
+### Get Expiry Report
+
+GET {{baseUrl}}/reports/expiry
+
+
+### Get Vendor Report
+
+GET {{baseUrl}}/reports/vendors
+
+
+### Export Contract Report as CSV
+
+GET {{baseUrl}}/reports/contracts/export?format=csv
+
+
+### Export License Report as CSV
+
+GET {{baseUrl}}/reports/licenses/export?format=csv
+
+
+### Get Users
+
+GET {{baseUrl}}/users?page=1&limit=20
+
+
+### Filter Users by Role
+
+GET {{baseUrl}}/users?page=1&limit=20&roleId=1
+
+
+### Get User Details
+
+GET {{baseUrl}}/users/1
+
+
+### Create User
+
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Username",
+  "email": "user@example.com",
+  "password": "PASSWORD_HERE",
+  "roleId": 2
+}
+
+
+### Update User
+
+PUT {{baseUrl}}/users/2
+Content-Type: application/json
+
+{
+  "email": "updated@example.com",
+  "roleId": 2
+}
+
+
+### Disable User
+
+PATCH {{baseUrl}}/users/2
+Content-Type: application/json
+
+{
+  "isActive": false
+}
+
+
+### Get Roles
+
+GET {{baseUrl}}/roles?page=1&limit=20
+
+
+### Get Role Details
+
+GET {{baseUrl}}/roles/1
+
+
+### Get Role Permissions
+
+GET {{baseUrl}}/roles/1/permissions
+
+
+### Update Role Permissions
+
+PUT {{baseUrl}}/roles/2/permissions
+Content-Type: application/json
+
+{
+  "permissionIds": [1, 2, 3]
+}
+
+
+### Get Audit Logs
+
+GET {{baseUrl}}/audit-logs?page=1&limit=50
+
+
+### Filter Audit Logs by User
+
+GET {{baseUrl}}/audit-logs?page=1&limit=20&userId=1
+
+
+### Filter Audit Logs by Entity Type
+
+GET {{baseUrl}}/audit-logs?page=1&limit=20&entityType=Contract
+
+
+### Get Audit Log Details
+
+GET {{baseUrl}}/audit-logs/1
+
+### Get  contract creation audit log
+
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=CONTRACT_CREATE
+
+### Get contract update audit log
+
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=CONTRACT_UPDATE
+
+### Get contract renewal audit log
+
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=CONTRACT_RENEWAL
+
+### Get licenses creation audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=LICENSE_CREATE
+
+### Get licenses updation audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=LICENSE_UPDATE
+
+### Get licenses deletion audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=LICENSE_DELETE
+
+### Get licensesAllocation  audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=LICENSE_ALLOCATION
+
+### Get licensesREVOCATION  audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=LICENSE_REVOCATION
+
+### Get vendor creation audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=VENDOR_CREATE
+
+### Get vendor updation audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=VENDOR_UPDATE
+
+### Get vendor deletion audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=VENDOR_DELETE
+
+### Get USER creation audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=USER_CREATE
+
+### Get USER updation audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=USER_UPDATE
+
+### Get USER deletion audit log
+GET {{baseUrl}}/audit-logs?page=1&limit=20&action=USER_DELETE
